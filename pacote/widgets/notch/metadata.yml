@@ -1,0 +1,221 @@
+id: "@velozo/notch"
+icon: PiMusicNotesFill
+metadata:
+  displayName: Notch
+  description: Assistente, música, foco, tarefas e controles rápidos no topo da tela.
+preset: Overlay
+instances: Single
+html: !include index.html
+js: !include index.js
+css: !include index.css
+shortcuts:
+  - id: falar
+    command: ["widget", "trigger", "${self.id}"]
+    label: Falar com o assistente
+    defaultKeys: ["Win", "Alt", "O"]
+settings:
+  - group:
+      label: Assistente
+      items:
+        - type: text
+          key: gemini-chave
+          label: Chave de API do Gemini
+          description: Cole aqui, e em nenhum outro lugar. Fica salva neste computador sem criptografia.
+          defaultValue: ""
+          maxLength: 200
+        - type: text
+          key: openai-chave
+          label: Chave de API da OpenAI (opcional)
+          description: Usada para resolver questões, explicar, resumir e ler a tela. É cobrada por uso. Fica salva neste computador sem criptografia.
+          defaultValue: ""
+          maxLength: 300
+        - type: select
+          key: openai-modelo
+          label: Modelo da OpenAI
+          defaultValue: equilibrado
+          options:
+            - { value: rapido, label: Econômico (Luna) }
+            - { value: equilibrado, label: Equilibrado (Terra) }
+            - { value: caprichado, label: Caprichado (Sol) }
+        - type: select
+          key: nome
+          label: Nome do assistente
+          description: Diga "Ei," e o nome.
+          defaultValue: Oráculo
+          options:
+            - { value: Oráculo, label: Oráculo }
+            - { value: Minerva, label: Minerva }
+            - { value: Aurora, label: Aurora }
+            - { value: Computador, label: Computador }
+        - type: text
+          key: nome-outro
+          label: Outro nome
+          description: Use palavras comuns do português, com três sílabas ou mais, como sexta-feira. Nomes inventados não são reconhecidos.
+          defaultValue: ""
+          maxLength: 30
+        - type: text
+          key: pessoa
+          label: Como ele chama você
+          defaultValue: ""
+          maxLength: 40
+        - type: switch
+          key: ao-vivo
+          label: Conversa ao vivo
+          description: Conversa contínua por voz, com interrupção. Enquanto ela está aberta, todo o som do microfone vai para o Google.
+          defaultValue: true
+        - type: select
+          key: voz-ia
+          label: Voz
+          defaultValue: Sulafat
+          options:
+            - { value: Sulafat, label: "Sulafat, calorosa" }
+            - { value: Aoede, label: "Aoede, leve" }
+            - { value: Leda, label: "Leda, jovem" }
+            - { value: Zephyr, label: "Zephyr, animada" }
+            - { value: Callirrhoe, label: "Callirrhoe, descontraída" }
+            - { value: Despina, label: "Despina, suave" }
+            - { value: Kore, label: "Kore, firme" }
+        - type: number
+          key: aviso-agenda
+          label: Avisar dos compromissos quantos minutos antes
+          description: Use 0 para não avisar.
+          defaultValue: 10
+          min: 0
+          max: 120
+        - type: number
+          key: fim-silencio
+          label: Encerrar depois de quantos segundos de silêncio
+          defaultValue: 25
+          min: 8
+          max: 120
+        - type: switch
+          key: escutar
+          label: Ouvir o nome o tempo todo
+          description: O nome é reconhecido neste computador. O microfone só vai para o Gemini depois do nome.
+          defaultValue: false
+        - type: text
+          key: busca-chave
+          label: Chave da busca Tavily
+          description: Para pesquisar e detalhar as notícias sem abrir o navegador. Crie grátis em tavily.com e cole só aqui.
+          defaultValue: ""
+          maxLength: 200
+        - type: text
+          key: interesses
+          label: Seus interesses nas notícias
+          defaultValue: concursos da área fiscal, economia e impostos
+          maxLength: 200
+        - type: switch
+          key: controlar
+          label: Clicar e digitar no navegador
+          description: Só na janela do navegador e só quando você pede. Cada clique manda uma imagem dessa janela ao Gemini. Páginas de banco, e-mail e trabalho são recusadas.
+          defaultValue: false
+        - type: switch
+          key: ver-navegador
+          label: Ver o resultado das pesquisas
+          description: Envia ao Gemini a imagem da janela do navegador, só ao pesquisar ou quando você pedir. Nunca a tela inteira.
+          defaultValue: false
+        - type: switch
+          key: falar
+          label: Responder em voz alta
+          defaultValue: true
+        - type: switch
+          key: falar-texto
+          label: Falar também quando eu escrevo
+          defaultValue: false
+        - type: color
+          key: olhos
+          label: Cor dos olhos
+          defaultValue: "#ffb454"
+        - type: text
+          key: modelo-voz
+          label: Modelo da conversa ao vivo
+          defaultValue: gemini-3.8-live
+          maxLength: 60
+        - type: text
+          key: modelo
+          label: Modelo do Gemini
+          defaultValue: gemini-3.5-flash-lite
+          maxLength: 60
+  - type: switch
+    key: atualizar
+    label: Receber atualizações sozinho
+    description: Entram com o computador parado. O que mudou aparece uma vez no notch.
+    defaultValue: true
+  - type: switch
+    key: mensagens
+    label: Mostrar mensagens e avisos no notch
+    description: Avisos do Windows, como os do WhatsApp.
+    defaultValue: false
+  - type: switch
+    key: sugerir
+    label: Sugerir resposta nas mensagens
+    description: Em conversa pessoal, o texto vai para a IA (OpenAI, se houver chave; senão Gemini, só quando você clicar). Conversa de trabalho não sai do computador.
+    defaultValue: false
+  - type: text
+    key: conversas-fora
+    label: Conversas que nunca vão para a IA
+    description: Nomes de contatos ou grupos, separados por vírgula.
+    defaultValue: ""
+    maxLength: 400
+  - type: text
+    key: respostas-prontas
+    label: Respostas prontas
+    description: Até quatro, separadas por vírgula. O clique preenche o campo; o Enter envia.
+    defaultValue: Ok, Já te respondo, Estou ocupado agora
+    maxLength: 200
+  - type: text
+    key: estudo-site
+    label: "Modo estudo: página que abre"
+    defaultValue: https://portal.guruja.com.br/
+    maxLength: 200
+  - type: text
+    key: estudo-som
+    label: "Modo estudo: som de fundo"
+    description: O que procurar no YouTube, ou o link de um vídeo, que é mais rápido. Vazio deixa sem som.
+    defaultValue: ""
+    maxLength: 200
+  - type: text
+    key: estudo-passa
+    label: "Modo estudo: quem pode interromper"
+    description: Contatos ou grupos que aparecem mesmo durante o foco, separados por vírgula.
+    defaultValue: ""
+    maxLength: 300
+  - type: switch
+    key: avisos-uteis
+    label: Avisos na hora certa
+    description: Natação, chuva no horário da corrida, primeiro compromisso de amanhã e sequência de estudo. No máximo um a cada 45 minutos, sem voz.
+    defaultValue: true
+  - type: number
+    key: fechamento
+    label: Fechamento do dia, a partir de que hora
+    description: Um cartão com estudo, treino, tarefas e o que passa para amanhã. Use 0 para não mostrar.
+    defaultValue: 20
+    min: 0
+    max: 23
+  - type: text
+    key: leva-natacao
+    label: O que levar para a natação
+    defaultValue: óculos, touca e nadadeira
+    maxLength: 100
+  - type: switch
+    key: espiar
+    label: Mostrar a música quando ela muda
+    description: O notch abre por alguns segundos com a capa e o nome.
+    defaultValue: true
+  - type: switch
+    key: encolher
+    label: Encolher sobre janelas maximizadas
+    description: Evita cobrir as abas do navegador. Passe o mouse no topo da tela para abrir.
+    defaultValue: true
+  - type: number
+    key: foco-min
+    label: Minutos de foco
+    defaultValue: 25
+    min: 1
+    max: 180
+  - type: number
+    key: pausa-min
+    label: Minutos de pausa
+    defaultValue: 5
+    min: 1
+    max: 60

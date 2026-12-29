@@ -1,0 +1,11 @@
+id: "@velozo/vidro"
+metadata:
+  displayName: Vidro
+  description: Dock flutuante de vidro escuro, para combinar com o Notch e o Painel.
+styles:
+  "@seelen/weg": !include dock.css
+settings:
+  - syntax: <color>
+    name: --vidro-fundo
+    label: Cor da dock
+    initialValue: "#101b2eb8"

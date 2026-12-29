@@ -1,0 +1,45 @@
+name: Montar, testar e publicar
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: publicar
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update -q && sudo apt-get install -yq nsis zip
+      - run: npm ci && sh empacota.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist }
+  testar:
+    needs: montar
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - shell: powershell
+        run: ./instalador/teste.ps1
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: teste, path: prova, if-no-files-found: ignore }
+  publicar:
+    needs: testar
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - name: Publica quando a versão de novidades.json é nova
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          V=$(node -p "require('./novidades.json').v")
+          if gh release view "v$V" >/dev/null 2>&1; then echo "v$V já foi publicada"; exit 0; fi
+          node -p "require('./novidades.json').novidades.map(x=>'- '+x).join('\n')" > notas.md
+          gh release create "v$V" dist/* --target "$GITHUB_SHA" --title "Nosso Visual $V" --notes-file notas.md --latest

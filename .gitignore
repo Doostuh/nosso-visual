@@ -1,0 +1,5 @@
+node_modules/
+saida/
+dist/
+pacote/widgets/*/index.js
+pacote/widgets/painel/versao.json

@@ -1,0 +1,28 @@
+/* base */
+.taskbar{background:linear-gradient(180deg,rgb(255 255 255/.1),transparent 55%),var(--vidro-fundo,#101b2eb8);box-shadow:inset 0 0 0 1px rgb(255 255 255/.13),inset 0 1px 0 rgb(255 255 255/.12)}
+.taskbar[data-has-margin="true"],.taskbar[data-size="min-content"],.taskbar[data-has-margin="true"]>.weg-items-container,.taskbar[data-size="min-content"]>.weg-items-container{border-radius:20px}
+/* todos os ícones no mesmo formato, um pouco menores em repouso para crescer sem ser cortados */
+.weg-item{background-color:rgb(255 255 255/.09);box-shadow:inset 0 0 0 1px rgb(255 255 255/.06);border-radius:28%;scale:.9;transition:scale .26s cubic-bezier(.3,1.55,.5,1),background-color .18s ease,width .2s ease,height .2s ease,padding .2s ease}
+.weg-item:hover{background-color:rgb(255 255 255/.2)}
+.weg-item:active{scale:.84;transform:none}
+.weg-item-overlay:hover>.weg-item,.weg-item.media-session-container:hover{scale:1.08}
+.weg-item-drag-container:has(+.weg-item-drag-container .weg-item:hover) .weg-item,.weg-item-drag-container:has(.weg-item:hover)+.weg-item-drag-container .weg-item{scale:.97}
+.weg-item .weg-item-title{color:#fff}
+/* aberto, em uso, pedindo atenção */
+.weg-item-overlay .weg-item-open-sign{background-color:rgb(255 255 255/.72)}
+.weg-item-overlay .weg-item-open-sign.weg-item-open-sign-focused,.weg-item-overlay .weg-item-open-sign.weg-item-open-sign-attention{background-color:#ffb454}
+.horizontal .weg-item-overlay .weg-item-open-sign.weg-item-open-sign-focused{width:38%}
+.vertical .weg-item-overlay .weg-item-open-sign.weg-item-open-sign-focused{height:38%}
+:root{--weg-item-attention-color:rgb(255 180 84/.45)}
+/* contador */
+.weg-item-overlay .weg-item-badge{translate:10% -10%;height:15px;min-width:15px;padding:0 4px;font-weight:700;background-color:#ffb454;color:#201404;box-shadow:0 0 0 2px rgb(16 24 40/.9)}
+.weg-item-overlay .weg-item-badge:has(img),.weg-item-overlay .weg-item-badge:has(.weg-item-badge-color){padding:0}
+/* música: só a capa quando toca, some quando não há nada */
+.weg-item-drag-container:has(.media-session-title-default){display:none}
+.horizontal .weg-item.media-session-container.weg-item-large,.vertical .weg-item.media-session-container.weg-item-large{width:var(--config-item-size);height:var(--config-item-size)}
+.media-session-container .media-session-info,.media-session-container .media-session-blurred-thumbnail-container,.media-session-container .media-session-app-icon{display:none!important}
+.media-session-container .media-session-thumbnail-container .media-session-thumbnail{object-fit:cover}
+/* separadores discretos */
+.horizontal .weg-separator{border-left-color:rgb(255 255 255/.2)}
+.vertical .weg-separator{border-top-color:rgb(255 255 255/.2)}
+@media (prefers-reduced-motion:reduce){.weg-item{transition:none}}

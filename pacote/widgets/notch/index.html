@@ -1,0 +1,45 @@
+<div id="notch" class="solido">
+  <div class="mini"><span class="olhos"></span><span class="capa"></span><svg id="miniAnel" viewBox="0 0 20 20" hidden><circle cx="10" cy="10" r="7.500"/><circle class="vai" cx="10" cy="10" r="7.500" pathLength="100"/></svg><span id="mini"></span><span class="ondas" aria-hidden="true"><i></i><i></i><i></i></span></div>
+  <div class="palco">
+    <div class="tira"><span class="olhos"></span><div class="fala"><small id="tEstado"></small><p id="tTexto"></p></div><div class="barras" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button id="tPainel" data-i="amplia" data-t="14" aria-label="Abrir o painel"></button><button id="tFim" data-i="x" data-t="16" aria-label="Encerrar a conversa"></button></div>
+    <div class="cena"></div>
+  </div>
+  <div class="dentro">
+    <div class="abas" role="tablist">
+      <button role="tab" data-aba="assistente"><span data-i="assistente" data-t="17"></span><em>Assistente</em></button>
+      <button role="tab" data-aba="musica"><span data-i="musica" data-t="17"></span><em>Música</em></button>
+      <button role="tab" data-aba="foco"><span data-i="foco" data-t="17"></span><em>Foco</em></button>
+      <button role="tab" data-aba="controles"><span data-i="controles" data-t="17"></span><em>Controles</em></button>
+    </div>
+    <section class="pagina" id="assistente" hidden>
+      <div class="rosto"><span class="olhos grande"></span><div><b id="nomeIA"></b><p id="resposta" aria-live="polite"></p></div></div>
+      <div class="falar"><button id="mudo"></button><input id="pedido" type="text" maxlength="500" placeholder="Peça alguma coisa"><button id="copias" data-i="copia" title="Cópias"></button><button id="resumo" data-i="resumo" title="Resumo do dia"></button><button id="falar" class="cheio" data-i="mic" title="Falar"></button></div>
+    </section>
+    <section class="pagina" id="musica"><span class="capa nevoa" aria-hidden="true"></span>
+      <div class="player"><span class="capa disco"></span><div class="lado"><div class="nomes"><b id="titulo"></b><small id="artista"></small></div>
+        <div id="onda" aria-hidden="true"></div>
+        <input id="pos" type="range" max="1000" value="0" aria-label="Posição da música"><div class="tempos"><small id="t0"></small><small id="t1"></small></div></div></div>
+      <div class="transporte"><div class="som"><button id="mMudo" aria-label="Silenciar"></button><input id="vol" type="range" max="100" value="0" aria-label="Volume"><small id="volN"></small></div>
+        <button id="ant" data-i="ant" data-t="20" aria-label="Faixa anterior"></button><button id="menos10" class="dez" aria-label="Voltar 10 segundos">10</button><button id="tocar" aria-label="Tocar ou pausar"></button><button id="mais10" class="dez ida" aria-label="Avançar 10 segundos">10</button><button id="prox" data-i="prox" data-t="20" aria-label="Próxima faixa"></button>
+        <small id="player"></small></div>
+    </section>
+    <section class="pagina" id="foco" hidden>
+      <div class="ptopo"><div id="pFases" class="seg"></div><button id="pEstudo" aria-pressed="false"><span data-i="livro" data-t="16"></span>Modo estudo</button><button id="pAjusta" data-i="controles" data-t="17" title="Ajustar tempos" aria-label="Ajustar tempos"></button></div>
+      <div class="pcorpo"><div class="pomo"><div class="anel"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.915"/><circle id="anel" cx="18" cy="18" r="15.915" pathLength="100"/></svg><div><b id="rel"></b><small id="fase"></small></div></div>
+          <div id="bolas" title="Focos do ciclo"></div>
+          <div class="acoes"><button id="zerar" data-i="refaz" data-t="16" aria-label="Recomeçar"></button><button id="iniciar" class="cheio"></button><button id="pPula" data-i="prox" data-t="17" aria-label="Pular"></button></div>
+          <div class="ajeita"><button id="pMenos">−5 min</button><small id="pPulaTxt" hidden></small><button id="pMais">+5 min</button></div></div>
+        <div class="tarefas"><div class="alvo"><span data-i="alvo" data-t="16"></span><b id="pAlvo"></b></div><ul id="lista"></ul><input id="nova" type="text" maxlength="120" placeholder="Nova tarefa e Enter">
+          <div class="phoje"><small id="pHoje"></small><div id="pSemana" aria-label="Minutos nos últimos 7 dias"></div></div></div></div>
+      <div class="pajuste"><div id="pOpcoes"></div><button id="pPronto" class="cheio">Pronto</button></div>
+    </section>
+    <section class="pagina" id="controles" hidden>
+      <button id="c-wifi"><span data-i="wifi"></span><b>Wi-Fi</b><small></small></button>
+      <button id="c-bt"><span data-i="bluetooth"></span><b>Bluetooth</b><small></small></button>
+      <button id="c-som"><span data-i="som"></span><b>Som</b><small></small></button>
+      <button id="c-mic"><span data-i="mic"></span><b>Microfone</b><small></small></button>
+      <button id="c-noite"><span data-i="lua"></span><b>Luz noturna</b><small></small></button>
+      <button id="c-bat" class="info" tabindex="-1"><span data-i="bateria"></span><b>Bateria</b><small></small></button>
+    </section>
+  </div>
+</div>

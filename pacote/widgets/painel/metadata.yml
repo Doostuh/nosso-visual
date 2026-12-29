@@ -1,0 +1,78 @@
+id: "@velozo/painel"
+icon: PiSquaresFourFill
+metadata:
+  displayName: Painel
+  description: Relógio, calendário, sistema, clima, música e tarefas sobre o papel de parede.
+preset: Desktop
+instances: Single
+html: !include index.html
+js: !include index.js
+css: !include index.css
+settings:
+  - type: text
+    key: cidade
+    label: Cidade da previsão do tempo
+    defaultValue: ""
+    maxLength: 80
+  - type: text
+    key: prova-nome
+    label: Nome da prova
+    defaultValue: ""
+    maxLength: 60
+  - type: text
+    key: prova-data
+    label: Data da prova (DD/MM/AAAA)
+    defaultValue: ""
+    maxLength: 10
+  - type: text
+    key: todoist-chave
+    label: Chave de API do Todoist
+    description: Sincroniza as tarefas com o celular. Cole aqui, e em nenhum outro lugar. Fica salva neste computador sem criptografia.
+    defaultValue: ""
+    maxLength: 200
+  - type: text
+    key: todoist-projeto
+    label: Projeto do Todoist
+    description: Deixe vazio para usar a Entrada.
+    defaultValue: ""
+    maxLength: 120
+  - type: text
+    key: ponte
+    label: Endereço da ponte do Google
+    description: Traz a agenda e as notícias. Funciona como uma senha, então cole só aqui.
+    defaultValue: ""
+    maxLength: 300
+  - type: text
+    key: temas
+    label: Assuntos das notícias
+    description: Até quatro, separados por vírgula. As manchetes do Brasil já vêm junto.
+    defaultValue: concurso fiscal
+    maxLength: 160
+  - type: switch
+    key: desfoque
+    label: Desfocar o papel de parede atrás dos cartões
+    defaultValue: true
+  - type: range
+    key: opacidade
+    label: Opacidade do vidro
+    defaultValue: 45
+    min: 15
+    max: 90
+    step: 5
+  - type: switch
+    key: travar
+    label: Travar cartões no lugar
+    defaultValue: false
+  - group:
+      label: Cartões visíveis
+      items:
+        - { type: switch, key: ver-relogio, label: Relógio, defaultValue: true }
+        - { type: switch, key: ver-calendario, label: Calendário, defaultValue: true }
+        - { type: switch, key: ver-sistema, label: Sistema, defaultValue: true }
+        - { type: switch, key: ver-clima, label: Clima, defaultValue: true }
+        - { type: switch, key: ver-musica, label: Música, defaultValue: true }
+        - { type: switch, key: ver-tarefas, label: Tarefas, defaultValue: true }
+        - { type: switch, key: ver-agenda, label: Agenda, defaultValue: true }
+        - { type: switch, key: ver-estudo, label: Estudo, defaultValue: true }
+        - { type: switch, key: ver-treino, label: Treinos, defaultValue: true }
+        - { type: switch, key: ver-noticias, label: Notícias, defaultValue: true }
