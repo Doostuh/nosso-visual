@@ -28,16 +28,16 @@ function Abre-Seelen {
   else { Start-Process 'explorer.exe' "`"$exe`"" }  # pelo explorer, para nao herdar permissao elevada
 }
 function Copia-Diferentes($de, $para) {
-  $n = 0; foreach ($f in Get-ChildItem $de -Recurse -File) {
-    $d = Join-Path $para $f.FullName.Substring((Resolve-Path $de).Path.TrimEnd('\', '/').Length + 1)
-    if ((Test-Path $d) -and (Get-Item $d).Length -eq $f.Length -and (Get-FileHash $d).Hash -eq (Get-FileHash $f.FullName).Hash) { continue }
-    New-Item -ItemType Directory -Force (Split-Path $d) | Out-Null; Copy-Item $f.FullName $d -Force; $n++
+  $n = 0; foreach ($r in Get-ChildItem -LiteralPath $de -Recurse -File -Name) {  # caminhos relativos: o Windows pode abreviar os completos
+    $o = Join-Path $de $r; $d = Join-Path $para $r
+    if ((Test-Path -LiteralPath $d) -and (Get-FileHash -LiteralPath $d).Hash -eq (Get-FileHash -LiteralPath $o).Hash) { continue }
+    New-Item -ItemType Directory -Force (Split-Path $d) | Out-Null; Copy-Item -LiteralPath $o $d -Force; $n++
   }; $n
 }
 $Partes = 'widgets/notch', 'widgets/painel', 'themes/vidro'
 function Copia-Pacote($de) {
   if (-not (Test-Path (Join-Path $de 'widgets/painel/versao.json'))) { throw 'O pacote esta incompleto.' }
-  $n = 0; foreach ($p in $Partes) { $n += Copia-Diferentes (Join-Path $de $p) (Join-Path $Dados $p) }; Anota "$n arquivos copiados"
+  $n = 0; foreach ($p in $Partes) { $n += Copia-Diferentes (Join-Path $de $p) (Join-Path $Dados $p) }; if (-not (Test-Path (Join-Path $Dados "widgets/notch/index.js"))) { throw "Os widgets nao foram copiados." }; Anota "$n arquivos copiados"
 }
 function Copia-Programa($de) {
   New-Item -ItemType Directory -Force $Casa | Out-Null
