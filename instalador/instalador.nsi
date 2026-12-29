@@ -27,11 +27,14 @@ VIAddVersionKey "LegalCopyright" "AGPL-3.0"
 !insertmacro MUI_LANGUAGE "PortugueseBR"
 !define DES "Software\Microsoft\Windows\CurrentVersion\Uninstall\NossoVisual"
 Section
+  StrCpy $1 "$WINDIR\Sysnative\WindowsPowerShell\v1.0\powershell.exe" ; 64 bits, visto de um instalador de 32
+  IfFileExists "$1" +2
+    StrCpy $1 "$SYSDIR\WindowsPowerShell\v1.0\powershell.exe"
   InitPluginsDir
   SetOutPath "$PLUGINSDIR\nv"
   File /r "saida\*.*"
   SetDetailsView show
-  nsExec::ExecToLog 'powershell.exe -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File "$PLUGINSDIR\nv\instala.ps1" -Origem "$PLUGINSDIR\nv"'
+  nsExec::ExecToLog '"$1" -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File "$PLUGINSDIR\nv\instala.ps1" -Origem "$PLUGINSDIR\nv"'
   Pop $0
   SetOutPath "$TEMP"
   StrCmp $0 "0" certo
@@ -49,7 +52,10 @@ Section
   WriteRegDWORD HKCU "${DES}" "NoRepair" 1
 SectionEnd
 Section "Uninstall"
-  nsExec::ExecToLog 'powershell.exe -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File "$INSTDIR\remove.ps1"'
+  StrCpy $1 "$WINDIR\Sysnative\WindowsPowerShell\v1.0\powershell.exe" ; 64 bits, visto de um instalador de 32
+  IfFileExists "$1" +2
+    StrCpy $1 "$SYSDIR\WindowsPowerShell\v1.0\powershell.exe"
+  nsExec::ExecToLog '"$1" -NoProfile -NonInteractive -ExecutionPolicy RemoteSigned -File "$INSTDIR\remove.ps1"'
   Pop $0
   Delete "$INSTDIR\*.ps1"
   Delete "$INSTDIR\*.txt"

@@ -6,7 +6,7 @@ function Espera($s, $f) { for ($i = 0; $i -lt $s; $i += 3) { if (& $f) { return 
 $log = { $f = Get-ChildItem $env:LOCALAPPDATA, $Dados -Recurse -Filter 'Seelen UI.log' -ErrorAction SilentlyContinue | Select-Object -First 1; if ($f) { $f.FullName } }
 $p = Start-Process (Resolve-Path dist/Instalar-Nosso-Visual.exe) -ArgumentList '/S' -Wait -PassThru
 Confere "instalador termina bem ($($p.ExitCode))" ($p.ExitCode -eq 0); if (Test-Path "$Casa\registro.txt") { Get-Content "$Casa\registro.txt" }
-Confere 'Seelen instalado' ([bool](Acha-Seelen)); Confere 'widgets no lugar' (Test-Path "$Dados\widgets\notch\voz\modelo-pt.0"); Confere 'tarefa criada' ([bool](Get-ScheduledTask $Nome -ErrorAction SilentlyContinue))
+Write-Host "em: $(Acha-Seelen)"; Confere 'Seelen instalado' ([bool](Acha-Seelen)); Confere 'widgets no lugar' (Test-Path "$Dados\widgets\notch\voz\modelo-pt.0"); Confere 'tarefa criada' ([bool](Get-ScheduledTask $Nome -ErrorAction SilentlyContinue))
 Confere 'Seelen abriu' (Espera 60 { Roda-Seelen })
 $l = $null; $null = Espera 60 { $script:l = & $log; [bool]$script:l }; Write-Host "registro: $l"
 $pronto = Espera 90 { $l -and (Get-Content $l -Raw) -match '@velozo/notch\] status changed to: Ready' }
