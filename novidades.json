@@ -1,4 +1,4 @@
 {
-  "v": "1.0.1",
-  "novidades": ["A data e a hora aparecem ao passar o mouse no topo da tela."]
+  "v": "1.0.2",
+  "novidades": ["Bateria do fone, mouse e teclado Bluetooth na aba Controles.", "Um aviso no topo quando a bateria de um deles chega a 20%."]
 }

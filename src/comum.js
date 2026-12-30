@@ -23,6 +23,7 @@ const P = {
   treino: '<path d="M3 12h2M19 12h2M7 7v10M17 7v10M5 9.500v5M19 9.500v5M7 12h10"/>',
   agenda: '<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>', livro: '<path d="M12 7v13M12 7c-2-2-5-2.500-8-2.500V17c3 0 6 .5 8 3 2-2.500 5-3 8-3V4.500C17 4.500 14 5 12 7z"/>', jornal: '<path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7.500 9h6M7.500 12.500h6M7.500 16h3"/>',
   lua: '<path d="M20 14A8.5 8.5 0 1 1 10 4a7 7 0 0 0 10 10z"/>',
+  fone: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.500" height="7" rx="2"/><rect x="16.500" y="14" width="4.500" height="7" rx="2"/>', mouse: '<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v3"/>', teclado: '<rect x="2" y="6" width="20" height="12" rx="2.500"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>',
   bateria: '<rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/>',
   mais: '<path d="M12 5v14M5 12h14"/>', x: '<path d="m6 6 12 12M18 6 6 18"/>', ok: '<path d="m5 12 5 5L20 7"/>',
   chama: '<path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-10-3 1.500-4 4-4 6-1-.5-1.500-1.500-1.500-3C7 10 5 12 5 15a7 7 0 0 0 7 7z"/>',

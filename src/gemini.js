@@ -5,6 +5,7 @@ export const FERRAMENTAS = [
   f("concluir_tarefa", "Marca uma tarefa da lista como feita.", { texto: S("Texto da tarefa, como está na lista") }, ["texto"]),
   f("musica", "Controla a música que já está aberta.", { acao: S("Ação", ["tocar", "pausar", "proxima", "anterior"]) }, ["acao"]),
   f("volume", "Ajusta o som do PC.", { nivel: { type: "INTEGER", description: "0 a 100" }, mudo: B("Silenciar ou não") }),
+  f("bateria_dos_aparelhos", "Diz a bateria do fone, mouse, teclado e outros aparelhos Bluetooth ligados, e a do notebook."),
   f("bluetooth", "Liga ou desliga o Bluetooth.", { ligar: B("true liga") }, ["ligar"]),
   f("luz_noturna", "Liga ou desliga a luz noturna.", { ligar: B("true liga") }, ["ligar"]),
   f("foco", "Controla o Pomodoro de estudo.", { acao: S("Ação. pular vai para a próxima fase", ["iniciar", "pausar", "pular", "zerar"]), minutos: { type: "INTEGER", description: "Só se pedirem um foco com duração específica" } }, ["acao"]),

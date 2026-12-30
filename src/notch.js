@@ -5,6 +5,7 @@ import * as c from "./comum.js";
 import { Palco, leAviso } from "./palco.js";
 import { criaLousa } from "./lousa.js";
 import { criaPomodoro } from "./pomodoro.js";
+import { aparelhos, baixas } from "./aparelhos.js";
 import { criaInicio, criaNovidades } from "./inicio.js";
 import { criaAssistente } from "./assistente.js";
 const { $, icone, chama, C, Ev, esc } = c;
@@ -121,6 +122,17 @@ let noite = false; const mostraNoite = (v) => { noite = !!v; liga("noite", noite
 $("#c-noite").onclick = async () => { await chama(C.SystemSetNightLightEnabled, { enabled: !noite }); mostraNoite(await chama(C.SystemGetNightLightEnabled)); };
 function mostraBateria(l) { const b = l[0]; $("#c-bat").hidden = !b; if (b) liga("bat", b.state.toLowerCase() === "charging", `${Math.round(b.percentage)}%${b.state.toLowerCase() === "charging" ? ", carregando" : ""}`); }
 
+/* bateria de fone, mouse e teclado */
+let ligados = []; const avisados = new Set((() => { try { return JSON.parse(localStorage.getItem("bat-avisos") || "[]"); } catch { return []; } })());
+function mostraAparelhos(l) {
+  if (l) ligados = aparelhos(l); const v = cfg["bateria-aparelhos"] === false ? [] : ligados.slice(0, 4), e = $("#aparelhos"); e.hidden = !v.length;
+  e.innerHTML = v.map((a) => `<span class="${a.q <= 20 ? "fraco" : ""}" title="${esc(a.n)}">${icone(a.ic, 16)}<em>${esc(a.n)}</em><b>${a.q}%</b></span>`).join("");
+}
+function avisaBateria() {
+  if (cfg["bateria-aparelhos"] === false || !ligados.length || !vago()) return; const antes = avisados.size, a = baixas(ligados, avisados)[0]; if (a) { avisados.add(a.k); palco.cena("util", { ic: a.ic, t: `Bateria em ${a.q}%`, s: a.n, faz: () => palco.tira() }, { dura: 9000 }); }
+  if (a || avisados.size !== antes) try { localStorage.setItem("bat-avisos", JSON.stringify([...avisados])); } catch {}
+}
+setInterval(avisaBateria, 5000);
 c.permiteDigitar(w, $("#nova"));
 $("#lista").onclick = (e) => { const id = e.target.closest("[data-id]")?.dataset.id; if (id) e.target.closest(".apagar") ? c.apaga(id) : e.target.closest(".caixa") ? c.marca(id) : pomo.mira(id); };
 
@@ -151,7 +163,7 @@ function janela(a) {
 }
 let principal = await c.monitorPrincipal();
 let chaveAntes;
-await c.config(w, (v) => { cfg = v; sabePainel(v); pomo.configura(v); pinta(); const k = JSON.stringify([v["gemini-chave"], v["openai-chave"], v["openai-modelo"], v.nome, v["nome-outro"], v.escutar, v.falar, v["falar-texto"], v.olhos, v["ver-navegador"], v["ao-vivo"], v["voz-ia"], v["modelo-voz"], v["fim-silencio"], v["aviso-agenda"], v.controlar, v["busca-chave"], v.interesses, v.modelo, v.pessoa]); if (k !== chaveAntes) { chaveAntes = k; ia.configura(v); } });
+await c.config(w, (v) => { cfg = v; mostraAparelhos(); sabePainel(v); pomo.configura(v); pinta(); const k = JSON.stringify([v["gemini-chave"], v["openai-chave"], v["openai-modelo"], v.nome, v["nome-outro"], v.escutar, v.falar, v["falar-texto"], v.olhos, v["ver-navegador"], v["ao-vivo"], v["voz-ia"], v["modelo-voz"], v["fim-silencio"], v["aviso-agenda"], v.controlar, v["busca-chave"], v.interesses, v.modelo, v.pessoa]); if (k !== chaveAntes) { chaveAntes = k; ia.configura(v); } });
 await posiciona();
 await c.subscribe(Ev.SystemMonitorsChanged, async () => { principal = await c.monitorPrincipal(); posiciona(); });
 await c.areaClicavel(w, (el) => abre(!!el && !lousa.el.contains(el)), (dx, dy) => ia.olhos.olha(dx, dy - 15));
@@ -211,7 +223,7 @@ function chegouAviso(l) {
 aba("musica"); await w.ready();
 await Promise.allSettled([
   c.observa(C.GetMediaSessions, Ev.MediaSessions, mostraMusica), c.observa(C.GetMediaDevices, Ev.MediaDevices, mostraSom),
-  c.observa(C.GetRadios, Ev.RadiosChanged, mostraRadios), c.observa(C.GetBatteries, Ev.BatteriesStatus, mostraBateria),
+  c.observa(C.GetRadios, Ev.RadiosChanged, mostraRadios), c.observa(C.GetBatteries, Ev.BatteriesStatus, mostraBateria), c.observa(C.GetBluetoothDevices, Ev.BluetoothDevicesChanged, mostraAparelhos),
   /* só o número que o WhatsApp publica no Windows, para conferir o contador da barra */
   c.observa(C.GetUserAppWindows, Ev.UserAppWindowsChanged, (l) => { const b = (l || []).find((j) => /whatsapp/i.test(j.umid || ""))?.badgeValue ?? null, n = central.filter((a) => /whatsapp/i.test(a.appUmid || a.appName)).length, k = `${JSON.stringify(b)}|${n}`; if (k !== contaZap) { contaZap = k; console.info("[barra] WhatsApp publica", b, "e tem", n, "avisos na central"); } }),
   c.observa(C.GetNotifications, Ev.Notifications, chegouAviso), c.observa(C.GetFocusedApp, Ev.GlobalFocusChanged, janela), chama(C.SystemGetNightLightEnabled).then(mostraNoite),

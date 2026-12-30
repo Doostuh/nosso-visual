@@ -208,6 +208,11 @@ settings:
     description: Evita cobrir as abas do navegador. Passe o mouse no topo da tela para abrir.
     defaultValue: true
   - type: switch
+    key: bateria-aparelhos
+    label: Bateria do fone, mouse e teclado
+    description: Mostra em Controles os aparelhos Bluetooth que informam a carga e avisa uma vez quando chega a 20%.
+    defaultValue: true
+  - type: switch
     key: hora-fino
     label: Manter data e hora quando encolher
     description: Desligado, sobre janelas maximizadas fica só um risco. A data e a hora aparecem ao passar o mouse.

@@ -1,4 +1,5 @@
 import { escolhe, temCorrida } from "./avisos.js";
+import { aparelhos } from "./aparelhos.js";
 import { criaCopias } from "./copias.js";
 import { fechamento, passa as passaTarefas } from "./fechamento.js";
 import { PERFIL } from "./perfil.js";
@@ -117,6 +118,7 @@ export function criaAssistente(w, ctx) {
       if (acao === "proxima") await chama(C.MediaNext, id); else if (acao === "anterior") await chama(C.MediaPrev, id); else if ((acao === "tocar") !== !!m.playing) await chama(C.MediaTogglePlayPause, id); return "Feito.";
     },
     async volume({ nivel, mudo: m }) { const s = ctx.saida(); if (!s) return "Erro: sem saída de som."; if (Number.isFinite(nivel)) await chama(C.SetVolumeLevel, { deviceId: s.id, sessionId: null, level: Math.max(0, Math.min(100, nivel)) / 100 }); if (typeof m === "boolean" && m !== s.muted) await chama(C.MediaToggleMute, { deviceId: s.id, sessionId: null }); return "Feito."; },
+    async bateria_dos_aparelhos() { const [d, b] = await Promise.all([chama(C.GetBluetoothDevices), chama(C.GetBatteries)]), l = aparelhos(d); if (b?.[0]) l.push({ n: "Notebook", q: Math.round(b[0].percentage) }); return l.length ? l.map((a) => `${a.n}: ${a.q}%`).join("; ") : "Nenhum aparelho ligado informa a bateria ao Windows."; },
     async bluetooth({ ligar }) { await chama(C.SetRadioState, { kind: "Bluetooth", enabled: !!ligar }); return "Feito."; },
     async luz_noturna({ ligar }) { await chama(C.SystemSetNightLightEnabled, { enabled: !!ligar }); return "Feito."; },
     foco({ acao, minutos }) { return ctx.foco(acao, Number(minutos) || 0); },
@@ -261,7 +263,7 @@ export function criaAssistente(w, ctx) {
   function encena(n, a, v) {
     if (!palco.voz || fita?.ativa) return; const erro = /^Erro/.test(v?.texto || v || "");
     if (n === "ver_navegador") { if (erro || !leitura) palco.tira(); else palco.cena("lido", { t: leitura.titulo || "Li a tela", s: leitura.resposta }); return; }
-    if (["treino", "minhas_anotacoes", "modo_estudo", "copias", "transformar_copia", "fechar_o_dia"].includes(n)) return;
+    if (["treino", "minhas_anotacoes", "modo_estudo", "copias", "transformar_copia", "fechar_o_dia", "bateria_dos_aparelhos"].includes(n)) return;
     if (["resolver_questao", "explicar_mais", "conta_armada", "desenhar_na_lousa", "resumo_da_questao"].includes(n)) { palco.tira(); return; }
     if (["noticias", "resumo_do_dia"].includes(n)) { if (erro) palco.tira(); return; } if (n === "agenda") { if (!erro) palco.cena(n); return; } if (["clima", "pesquisar"].includes(n)) return;
     if (erro) { if (palco.nome === "mao") palco.tira(); return; }
