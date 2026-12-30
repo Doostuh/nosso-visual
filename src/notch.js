@@ -126,7 +126,8 @@ $("#lista").onclick = (e) => { const id = e.target.closest("[data-id]")?.dataset
 
 function pinta() {
   pomo.pinta(); const f = pomo.rodando() ? pomo.faixa() : null, m = $("#miniAnel"); m.toggleAttribute("hidden", !f); if (f) { m.dataset.fase = f.fase; m.querySelector(".vai").style.strokeDashoffset = String(100 * f.p); }
-  $("#mini").textContent = f ? f.txt : media?.playing ? media.title : new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+  const ja = new Date(), poe = (e, t) => e.textContent !== t && (e.textContent = t), ocupa = f ? f.txt : media?.playing ? media.title || "" : ""; notch.toggleAttribute("data-ocupa", !!ocupa); poe($("#mini"), ocupa);
+  for (const e of ["#mHora", "#aHora"]) poe($(e), ja.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })); for (const e of ["#mData", "#aData"]) poe($(e), ja.toLocaleDateString("pt-BR", { weekday: "short", day: "numeric", month: "short" }).replaceAll(".", "").replaceAll(" de ", " "));
   if ("aberto" in notch.dataset) {
     $("#t0").textContent = media ? hms(tempo.agora) : ""; $("#t1").textContent = tempo.total ? `-${hms(tempo.total - tempo.agora)}` : "";
     const p = $("#pos"); if (!p.matches(":active")) { p.value = tempo.total ? (1000 * tempo.agora) / tempo.total : 0; fundo(p); }
@@ -146,7 +147,7 @@ function janela(a) {
   // a área de trabalho também ocupa a tela toda, mas não é um app em tela cheia
   const mesa = ["Progman", "WorkerW"].includes(a.class);
   notch.toggleAttribute("data-some", !!a.isFullscreened && !mesa);
-  notch.toggleAttribute("data-fino", !!a.isMaximized && cfg.encolher !== false);
+  notch.toggleAttribute("data-fino", !!a.isMaximized && cfg.encolher !== false); notch.toggleAttribute("data-hora", cfg["hora-fino"] === true);
 }
 let principal = await c.monitorPrincipal();
 let chaveAntes;
